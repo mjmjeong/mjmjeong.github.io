@@ -118,3 +118,16 @@ dialog[open]{display:flex;flex-direction:column}
 .embedded .offline-note{display:none}
 
 .embedded dialog{margin-top:16px;max-height:min(calc(100dvh / var(--ui-scale,1) - 32px),calc(var(--host-height,100dvh) / var(--ui-scale,1) - 32px))}
+/* Make the camera, layer, and export controls easy to find and operate. */
+.viewer-controls,.embedded .viewer-controls{gap:14px;padding:18px 0 16px}
+.camera-row .camera-tabs{gap:12px}
+.camera-row button,.embedded .camera-row button{min-height:52px;font-size:17px;font-weight:600;padding:12px 28px;border-color:#64705d}
+.layer-tabs{gap:10px}
+.layer-tabs button,.embedded .layer-tabs button{min-width:88px;width:auto;height:48px;padding:10px 14px;font-size:16px;font-weight:600;border-color:#64705d}
+.camera-tabs button[aria-pressed=true],.layer-tabs button[aria-selected=true],.embedded .camera-tabs button[aria-pressed=true],.embedded .layer-tabs button[aria-selected=true]{background:#b8d8a2;border-color:#b8d8a2;color:#24351b;box-shadow:0 0 0 1px #b8d8a230}
+.stage-top .button,.stage-top button,.embedded .stage-top .button,.embedded .stage-top button,.embedded .stage-top #open-help{min-height:46px;font-size:16px;font-weight:550;padding:10px 16px;background:#253029f2;border-color:#8fa780;color:#edf6e7}
+.stage-top{gap:10px}
+.layer-label strong{font-size:15px}
+@media(max-width:1100px){.layer-label,.embedded .layer-label{display:none}.timeline{display:flex;justify-content:center}.layer-tabs{width:100%;gap:6px}.layer-tabs button,.embedded .layer-tabs button{flex:1;min-width:0;padding:10px 6px;font-size:15px}}
+@media(max-width:700px){.viewer-controls,.embedded .viewer-controls{gap:12px;padding:14px 0}.camera-row button,.embedded .camera-row button{font-size:16px;min-height:48px;padding:10px 26px}.layer-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}.layer-tabs button,.embedded .layer-tabs button{width:100%;height:44px;min-height:44px;font-size:15px;padding:9px 6px}.stage-top{gap:6px}.stage-top .button,.stage-top button,.embedded .stage-top .button,.embedded .stage-top button,.embedded .stage-top #open-help{min-height:42px;font-size:14px;padding:8px 10px}.layer-note{display:none}}
+@media(max-width:360px){.camera-row button,.embedded .camera-row button{padding:10px 18px}.stage-top .button,.stage-top button,.embedded .stage-top .button,.embedded .stage-top button,.embedded .stage-top #open-help{font-size:13px;padding:8px}}

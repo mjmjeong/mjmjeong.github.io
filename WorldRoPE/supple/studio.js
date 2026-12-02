@@ -16,5 +16,7 @@ document.getElementById('reference-dialog').addEventListener('close', event => e
 if (document.documentElement.classList.contains('embedded')) {
   const helpButton = document.getElementById('open-help');
   helpButton.textContent = 'Controls';
+  document.getElementById('gaussian-download').textContent = 'Export PLY';
+  document.getElementById('gaussian-reset').textContent = 'Reset';
   document.querySelector('.stage-top').append(helpButton);
 }
