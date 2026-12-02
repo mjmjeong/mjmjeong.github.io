@@ -94,23 +94,27 @@ dialog[open]{display:flex;flex-direction:column}
 .embedded .concept-heading{display:none}
 .embedded .viewport-panel{padding-top:18px}
 .embedded .anonymous{display:none}
-.embedded{--accent:#c7b4e6}
+.embedded{--accent:#b8d8a2}
 .embedded .app-header{display:none}
 .embedded .studio{height:calc(100dvh / var(--ui-scale,1));min-height:0}
-.embedded .scene-columns{color:#c1bdca}
+.embedded .scene-columns{color:#c0cbb9}
 .embedded .gaussian-scene-card span{font-size:14px}
-.embedded .gaussian-scene-card[aria-pressed=true]{background:#302b39;border-color:#a18cbf;box-shadow:0 0 0 1px #a18cbf}
-.embedded .camera-tabs button[aria-pressed=true],.embedded .layer-tabs button[aria-selected=true]{background:#393044;border-color:#a18cbf;color:#ecdefc}
+.embedded .gaussian-scene-card[aria-pressed=true]{background:#29312b;border-color:#8fa780;box-shadow:0 0 0 1px #8fa780}
+.embedded .camera-tabs button[aria-pressed=true],.embedded .layer-tabs button[aria-selected=true]{background:#344236;border-color:#8fa780;color:#d4efc3}
 .embedded .layer-tabs button,.embedded .camera-row button{font-size:14px}
 .embedded .layer-note{font-size:13px;transform:none}
 .embedded .layer-explanation{font-size:13px;max-width:880px}
 .embedded .viewer-footer{font-size:12px}
 .embedded .viewer-footer>span:last-child{display:none}
 .embedded #open-help{width:auto;font-size:12px;padding:7px 12px}
-.embedded #camera-frame{border-color:#bca8d47d}
-.embedded #camera-frame>span{color:#d5c5ea}
-.embedded #camera-frame i{border-color:#c7b4e6}
+.embedded #camera-frame{border-color:#bed3b17d}
+.embedded #camera-frame>span{color:#c0d6b1}
+.embedded #camera-frame i{border-color:#c8e3b6}
 @media(max-width:700px){.embedded .studio{height:auto}.embedded .viewport-panel{height:650px;min-height:0}.embedded .layer-tabs button{font-size:12px}.embedded .layer-explanation{font-size:12px}.embedded .viewer-footer{font-size:11px}.embedded #open-help{font-size:10px;padding:6px 8px}}
 .embedded .layer-note,.embedded .layer-explanation{display:none}
 .embedded .timeline{display:flex;justify-content:center;gap:20px}
 @media(max-width:1100px){.embedded .layer-label{display:none}}
+
+.embedded .offline-note{display:none}
+
+.embedded dialog{margin-top:16px;max-height:min(calc(100dvh / var(--ui-scale,1) - 32px),calc(var(--host-height,100dvh) / var(--ui-scale,1) - 32px))}

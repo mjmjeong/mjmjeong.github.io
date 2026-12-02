@@ -9,8 +9,8 @@
   <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=5">
   <link rel="stylesheet" href="styles-commercial.css?v=9">
-  <link rel="stylesheet" href="typography.css?v=2">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="typography.css?v=3">
+  <script src="script.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -18,7 +18,8 @@
     <header class="commercial-header">
       <div class="paper-identity page-width">
         <h1><span class="identity-globe" aria-hidden="true">🌍</span><span class="identity-wordmark"><span>World</span><em>RoPE</em></span></h1>
-        <p class="identity-title">Probabilistic World-Centric Rotary Embedding<br class="identity-title-break"> for Multi-View Attention</p>
+        <div class="hero-details">
+        <p class="identity-title">Probabilistic <span class="title-term">World-Centric</span> Rotary Embedding for <span class="title-term">Multi-View</span> Attention</p>
         <p class="identity-authors">
           <span><a href="https://mjmjeong.github.io/" target="_blank" rel="noopener">Mijeong Kim</a><sup>1</sup></span>
           <span>Kyujin Lim<sup>2</sup></span>
@@ -30,6 +31,14 @@
           <a href="https://arxiv.org/abs/2610.16337" target="_blank" rel="noopener" aria-label="Read the WorldRoPE paper on arXiv"><svg class="resource-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg><span>arXiv</span></a>
           <a href="https://github.com/mjmjeong/WorldRoPE/tree/main" target="_blank" rel="noopener" aria-label="Open the released WorldRoPE code on GitHub"><svg class="resource-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.104.768-.244.768-.542 0-.267-.01-.975-.015-1.914-3.13.68-3.79-1.509-3.79-1.509-.512-1.301-1.25-1.647-1.25-1.647-1.022-.7.077-.686.077-.686 1.13.079 1.725 1.16 1.725 1.16 1.005 1.723 2.636 1.225 3.278.937.102-.728.393-1.225.715-1.507-2.5-.284-5.128-1.25-5.128-5.566 0-1.23.44-2.234 1.16-3.022-.117-.285-.503-1.43.11-2.98 0 0 .945-.303 3.094 1.154A10.785 10.785 0 0 1 12 6.173c.956.004 1.918.13 2.817.378 2.148-1.457 3.091-1.154 3.091-1.154.615 1.55.229 2.695.113 2.98.721.788 1.158 1.792 1.158 3.022 0 4.328-2.632 5.279-5.14 5.558.404.35.765 1.042.765 2.1 0 1.516-.014 2.739-.014 3.11 0 .3.203.65.774.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span>GitHub</span></a>
         </div>
+        </div>
+        <figure class="hero-animation">
+          <div class="hero-animation-frame">
+            <img id="overview-animation" src="assets/hero-poster.png" data-animation="assets/hero-overview.gif" data-still="assets/hero-poster.png" width="960" height="540" alt="A key-image patch is lifted to 3D Gaussian supports, projected into the query view, and integrated into an expected rotary embedding." fetchpriority="high">
+            <button class="animation-toggle" id="animation-toggle" type="button" hidden aria-controls="overview-animation">Play animation</button>
+          </div>
+          <figcaption>From a patch in one view to a distribution in another. WorldRoPE integrates RoPE over this uncertainty.</figcaption>
+        </figure>
       </div>
       <section class="featured-explorer" id="attention-demo" aria-label="Interactive Gaussian support explorer">
         <div class="explorer-intro page-width">
@@ -54,7 +63,7 @@
         <h2>World-centric token geometry</h2>
         <p>A patch covers a viewing frustum, often crossing more than one depth. A mixture of volumetric Gaussians can retain those alternative surfaces, their uncertainty, and the finite footprint of the patch.</p>
         <figure class="paper-figure">
-          <img src="assets/paper-figure-1.png" alt="Figure 1 from the paper: ray-based geometry, world-centric Gaussian token geometry, and probabilistic rotary embedding" loading="lazy">
+          <a class="figure-link" href="assets/paper-figure-1.png" target="_blank" rel="noopener" aria-label="Open figure at full resolution"><img src="assets/paper-figure-1.png" alt="Figure 1 from the paper: ray-based geometry, world-centric Gaussian token geometry, and probabilistic rotary embedding" loading="lazy"><span class="figure-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></span></a>
           <figcaption><b>Figure 1.</b> WorldRoPE overview. Multi-hypothesis token support is projected into the query view, where RoPE is integrated over possible key positions.</figcaption>
         </figure>
       </section>
@@ -63,7 +72,7 @@
         <h2>WorldRoPE in attention</h2>
         <p>At each Transformer layer, token features predict 3D Gaussian support for key patches. Projection into the query view gives a closed-form expected rotary operator for cross-view attention. The updated features inform geometry prediction in the next layer.</p>
         <figure class="paper-figure">
-          <img src="assets/paper-figure-2.png" alt="Figure 2 from the paper: WorldRoPE inside multi-view attention, from Gaussian prediction to the next attention layer" loading="lazy">
+          <a class="figure-link" href="assets/paper-figure-2.png" target="_blank" rel="noopener" aria-label="Open figure at full resolution"><img src="assets/paper-figure-2.png" alt="Figure 2 from the paper: WorldRoPE inside multi-view attention, from Gaussian prediction to the next attention layer" loading="lazy"><span class="figure-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></span></a>
           <figcaption><b>Figure 2.</b> Geometry prediction and cross-view attention within a Transformer layer.</figcaption>
         </figure>
       </section>
@@ -73,19 +82,19 @@
         <h2>Novel view synthesis</h2>
         <p>With LVSM, WorldRoPE improves PSNR, SSIM, and LPIPS on RE10K and Objaverse.</p>
         <figure class="paper-figure qualitative-figure">
-          <div class="image-scroll"><img src="assets/paper-figure-3.png" alt="Figure 3 from the paper: reference views, ground truth, six positional encoding baselines, and WorldRoPE on RE10K and Objaverse" loading="lazy"></div>
+          <div class="image-scroll"><a class="figure-link" href="assets/paper-figure-3.png" target="_blank" rel="noopener" aria-label="Open figure at full resolution"><img src="assets/paper-figure-3.png" alt="Figure 3 from the paper: reference views, ground truth, six positional encoding baselines, and WorldRoPE on RE10K and Objaverse" loading="lazy"><span class="figure-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></span></a></div>
           <figcaption><b>Figure 3.</b> Qualitative comparisons, including stair railings and bicycle wheels.</figcaption>
         </figure>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Novel view synthesis results"><table>
           <caption>Novel view synthesis with LVSM. Higher PSNR and SSIM, lower LPIPS.</caption>
-          <thead><tr><th rowspan="2">Method</th><th colspan="3">RE10K</th><th colspan="3">Objaverse</th></tr><tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+          <thead><tr><th scope="col" rowspan="2">Method</th><th colspan="3">RE10K</th><th colspan="3">Objaverse</th></tr><tr><th scope="row">PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
           <tbody>
-            <tr><th>Plücker ray</th><td>24.62</td><td>0.790</td><td>0.108</td><td>15.15</td><td>0.838</td><td>0.355</td></tr>
-            <tr><th>GTA</th><td>25.05</td><td>0.799</td><td>0.102</td><td>22.22</td><td>0.892</td><td>0.123</td></tr>
-            <tr><th>PRoPE</th><td>25.44</td><td>0.811</td><td>0.095</td><td>22.41</td><td>0.894</td><td>0.117</td></tr>
-            <tr><th>RayRoPE</th><td>26.17</td><td>0.833</td><td>0.081</td><td>22.25</td><td>0.892</td><td>0.121</td></tr>
-            <tr><th>URoPE</th><td>26.26</td><td>0.834</td><td>0.078</td><td>21.99</td><td>0.890</td><td>0.128</td></tr>
-            <tr class="ours"><th>WorldRoPE</th><td>26.75</td><td>0.846</td><td>0.073</td><td>22.52</td><td>0.896</td><td>0.113</td></tr>
+            <tr><th scope="row">Plücker ray</th><td>24.62</td><td>0.790</td><td>0.108</td><td>15.15</td><td>0.838</td><td>0.355</td></tr>
+            <tr><th scope="row">GTA</th><td>25.05</td><td>0.799</td><td>0.102</td><td>22.22</td><td>0.892</td><td>0.123</td></tr>
+            <tr><th scope="row">PRoPE</th><td>25.44</td><td>0.811</td><td>0.095</td><td>22.41</td><td>0.894</td><td>0.117</td></tr>
+            <tr><th scope="row">RayRoPE</th><td>26.17</td><td>0.833</td><td>0.081</td><td>22.25</td><td>0.892</td><td>0.121</td></tr>
+            <tr><th scope="row">URoPE</th><td>26.26</td><td>0.834</td><td>0.078</td><td>21.99</td><td>0.890</td><td>0.128</td></tr>
+            <tr class="ours"><th scope="row">WorldRoPE</th><td>26.75</td><td>0.846</td><td>0.073</td><td>22.52</td><td>0.896</td><td>0.113</td></tr>
           </tbody>
         </table></div>
         <p class="table-note">Table 2 in the paper. PSNR is in dB.</p>
@@ -98,16 +107,16 @@
         <h3>Stereo depth estimation</h3>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Stereo depth estimation results"><table>
           <caption>Stereo depth estimation with UniMatch. Lower is better.</caption>
-          <thead><tr><th>Method</th><th>Scenes11<br>RMSE ↓</th><th>SUN3D<br>RMSE ↓</th><th>RGBD<br>RMSE ↓</th><th>ScanNet++<br>AbsRel ↓</th><th>ScanNet++<br>RMSE ↓</th></tr></thead>
-          <tbody><tr><th>RayRoPE</th><td>0.743</td><td>0.370</td><td>0.677</td><td>0.257</td><td>0.426</td></tr><tr><th>URoPE</th><td>0.686</td><td>0.374</td><td>0.637</td><td>0.234</td><td>0.398</td></tr><tr class="ours"><th>WorldRoPE</th><td>0.661</td><td>0.356</td><td>0.630</td><td>0.224</td><td>0.386</td></tr></tbody>
+          <thead><tr><th scope="col">Method</th><th>Scenes11<br>RMSE ↓</th><th>SUN3D<br>RMSE ↓</th><th>RGBD<br>RMSE ↓</th><th>ScanNet++<br>AbsRel ↓</th><th>ScanNet++<br>RMSE ↓</th></tr></thead>
+          <tbody><tr><th scope="row">RayRoPE</th><td>0.743</td><td>0.370</td><td>0.677</td><td>0.257</td><td>0.426</td></tr><tr><th scope="row">URoPE</th><td>0.686</td><td>0.374</td><td>0.637</td><td>0.234</td><td>0.398</td></tr><tr class="ours"><th scope="row">WorldRoPE</th><td>0.661</td><td>0.356</td><td>0.630</td><td>0.224</td><td>0.386</td></tr></tbody>
         </table></div>
         <h3>Feed-forward 3D reconstruction</h3>
         <div class="table-scroll" tabindex="0" role="region" aria-label="3D reconstruction results"><table>
           <caption>Feed-forward 3D reconstruction with VGGT on ScanNet++. Lower is better.</caption>
-          <thead><tr><th>Method</th><th>Depth<br>AbsRel ↓</th><th>Norm.<br>RMSE ↓</th><th>Camera points<br>AbsRel ↓</th><th>Rotation<br>error ↓</th></tr></thead>
-          <tbody><tr><th>RayRoPE</th><td>0.0579</td><td>0.0624</td><td>0.0575</td><td>1.04</td></tr><tr><th>URoPE</th><td>0.0581</td><td>0.0626</td><td>0.0576</td><td>1.02</td></tr><tr class="ours"><th>WorldRoPE</th><td>0.0567</td><td>0.0619</td><td>0.0565</td><td>0.98</td></tr></tbody>
+          <thead><tr><th scope="col">Method</th><th>Depth<br>AbsRel ↓</th><th>Norm.<br>RMSE ↓</th><th>Camera points<br>AbsRel ↓</th><th>Rotation<br>error ↓</th></tr></thead>
+          <tbody><tr><th scope="row">RayRoPE</th><td>0.0579</td><td>0.0624</td><td>0.0575</td><td>1.04</td></tr><tr><th scope="row">URoPE</th><td>0.0581</td><td>0.0626</td><td>0.0576</td><td>1.02</td></tr><tr class="ours"><th scope="row">WorldRoPE</th><td>0.0567</td><td>0.0619</td><td>0.0565</td><td>0.98</td></tr></tbody>
         </table></div>
-        <p class="paper-end">For derivations, ablations, and implementation details, read the <a href="https://arxiv.org/abs/2610.16337" target="_blank" rel="noopener">full paper on arXiv ↗</a>.</p>
+        <p class="paper-end">For derivations, ablations, and implementation details, read the <a href="https://arxiv.org/abs/2610.16337" target="_blank" rel="noopener">full paper on arXiv</a>.</p>
       </section>
     </div>
   </main>
