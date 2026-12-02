@@ -3,43 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="WorldRoPE: Probabilistic World-Centric Rotary Embedding for Multi-View Attention.">
+  <meta name="theme-color" content="#101215">
+  <meta name="description" content="WorldRoPE: Probabilistic World-Centric Rotary Embedding for Multi-View Attention. Explore learned 3D Gaussian supports across Transformer layers.">
   <title>WorldRoPE: Probabilistic World-Centric Rotary Embedding for Multi-View Attention</title>
-  <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="styles-commercial.css?v=7">
-  <script src="script.js" defer></script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="supple/studio.css">
+  <link rel="stylesheet" href="project.css?v=1">
+  <script src="supple/assets/scene-data.js" defer></script>
+  <script src="supple/viewer.js?v=2" defer></script>
+  <script src="project.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <main id="main">
-    <header class="commercial-header">
-      <div class="paper-identity page-width">
-        <h1>🌍 <span>World</span><em>RoPE</em></h1>
-        <p class="identity-title">Probabilistic World-Centric Rotary Embedding for Multi-View Attention</p>
-        <p class="identity-authors">
-          <span><a href="https://mjmjeong.github.io/" target="_blank" rel="noopener">Mijeong Kim</a><sup>1</sup>,</span>
-          <span>Kyujin Lim<sup>2</sup>,</span>
-          <span><a href="https://cv.snu.ac.kr/index.php/~bhhan/" target="_blank" rel="noopener">Bohyung Han</a><sup>1,2</sup></span>
-        </p>
-        <p class="identity-affiliation"><sup>1</sup>ECE &nbsp;·&nbsp; <sup>2</sup>IPAI, Seoul National University</p>
-        <p class="identity-status">Under Review</p>
-        <div class="identity-links">
-          <a href="https://arxiv.org/abs/2610.16337" target="_blank" rel="noopener">Read on arXiv ↗</a>
-          <a href="https://github.com/mjmjeong/WorldRoPE/tree/main" target="_blank" rel="noopener" aria-label="Open the released WorldRoPE code on GitHub">Code ↗</a>
-          <a href="supple/" aria-label="Explore the WorldRoPE interactive supplementary material">Supplementary</a>
-        </div>
-      </div>
-      <section class="featured-explorer" id="attention-demo" aria-labelledby="explorer-title">
-        <div class="explorer-intro page-width">
-          <div><p class="explorer-kicker">INTERACTIVE EXPLORER</p><h2 id="explorer-title">See token geometry come to life.</h2><p>Explore predicted 3D Gaussian supports across views and Transformer layers.</p></div>
-          <a href="supple/">Open full screen ↗</a>
-        </div>
-        <iframe src="supple/" title="Interactive WorldRoPE Gaussian support explorer" allow="fullscreen"></iframe>
-      </section>
+<a class="skip-link" href="#gaussian-canvas">Skip to explorer</a>
+<main>
+  <div class="explorer-cover">
+    <header class="project-header">
+      <div class="project-brand"><a href="#" aria-label="WorldRoPE home"><span aria-hidden="true">🌍</span> World<span class="brand-accent">RoPE</span></a><span class="review-label">Under review</span></div>
+      <nav class="project-links" aria-label="Project resources"><a href="https://arxiv.org/abs/2610.16337" target="_blank" rel="noopener">Paper</a><a href="https://github.com/mjmjeong/WorldRoPE/tree/main" target="_blank" rel="noopener">Code</a><a href="#about">About the method</a></nav>
+      <h1>Probabilistic World-Centric Rotary Embedding<br class="title-break"> for Multi-View Attention</h1>
+      <div class="project-credits"><p class="project-authors"><a href="https://mjmjeong.github.io/">Mijeong Kim<sup>1</sup></a><span>Kyujin Lim<sup>2</sup></span><a href="https://cv.snu.ac.kr/index.php/~bhhan/">Bohyung Han<sup>1,2</sup></a></p><p class="project-affiliation"><sup>1</sup> ECE &nbsp; <sup>2</sup> IPAI · Seoul National University</p></div>
     </header>
-    <div class="page-width">
+    <div class="explorer-heading"><h2>Explore image tokens in <span>3D world space.</span></h2><button id="open-help" aria-label="Viewer controls and help">Viewer help</button></div>
+<section id="gaussian-explorer" data-asset-base="supple/" class="studio" data-loading="true">
+<aside class="sidebar"><div class="sidebar-heading"><h2>Scenes</h2><span>RE10K</span></div>
+<div class="scene-columns"><span>Key image</span><span>Query image</span></div><div id="gaussian-scene-strip" class="scene-strip"></div>
+</aside>
+<section class="viewport-panel" aria-label="Interactive Gaussian viewer"><div class="scene-heading" hidden><span class="eyebrow" id="dataset-label">RE10K</span><h2 id="gaussian-title">Loading scene</h2></div>
+<div class="gaussian-stage" id="gaussian-viewer"><canvas id="gaussian-canvas" tabindex="0" aria-label="Interactive 3D Gaussian supports. Drag to orbit, scroll to zoom, Shift and drag to pan."></canvas>
+<div id="camera-frame" hidden><span id="camera-frame-label">QUERY IMAGE BOUNDS</span><i></i><i></i><i></i><i></i></div>
+<div class="stage-top"><a id="gaussian-download" class="button" download>Export PLY</a><button id="gaussian-reset" aria-label="Reset orbit camera">Reset view</button></div>
+<div class="loading-state"><span id="gaussian-viewer-status" role="status">Loading Gaussian supports…</span></div>
+<div class="stage-bottom"><span id="camera-mode">Query camera</span><span id="gaussian-count">Gaussian supports</span></div></div>
+<div class="viewer-controls"><div class="camera-row"><div class="camera-tabs" role="group" aria-label="Camera view"><button data-gaussian-camera="key" aria-pressed="false">Key View</button><button data-gaussian-camera="query" aria-pressed="true">Query View</button></div></div><div class="timeline"><div class="layer-label"><span class="eyebrow">Transformer</span><strong>Attention layers</strong></div><div class="layer-tabs" role="tablist" aria-label="Transformer layer"><button type="button" role="tab" aria-selected="false" data-gaussian-layer="0">Layer 1</button><button type="button" role="tab" aria-selected="false" data-gaussian-layer="1">Layer 2</button><button type="button" role="tab" aria-selected="false" data-gaussian-layer="2">Layer 3</button><button type="button" role="tab" aria-selected="true" data-gaussian-layer="3">Layer 4</button><button type="button" role="tab" aria-selected="false" data-gaussian-layer="4">Layer 5</button><button type="button" role="tab" aria-selected="false" data-gaussian-layer="5">Layer 6</button></div></div>
+
+</div><footer class="viewer-footer"><span id="gaussian-description">Drag to orbit · Scroll to zoom · Shift + drag to pan</span><span>RGB for visualization · WebGL 2</span></footer></section></section>
+    <a class="continue-reading" href="#about">Discover the method &amp; results <span aria-hidden="true">⌄</span></a>
+  </div>
+  <div id="about"></div>
+    <div class="paper-content"><div class="page-width"><section class="reading-intro" aria-labelledby="reading-title">
+  <p class="section-label">THE IDEA</p>
+  <h2 id="reading-title">From image patches<br>to a shared 3D world.</h2>
+  <p>WorldRoPE models uncertain patch positions in a shared world frame. By integrating rotary embeddings over their projected distributions, it guides attention across views, layer by layer.</p>
+  <p class="inspection-note">The explorer above shows predicted Gaussian supports, colored by their corresponding key-image patches. These colors help inspect the geometry; they are not synthesized target images. Compare layers to see how depth and uncertainty evolve.</p>
+</section>
       <section class="abstract" id="abstract" aria-labelledby="abstract-title">
         <details class="abstract-toggle">
           <summary id="abstract-title">Abstract</summary>
@@ -109,7 +115,9 @@
         <p class="paper-end">For derivations, ablations, and implementation details, read the <a href="https://arxiv.org/abs/2610.16337" target="_blank" rel="noopener">full paper on arXiv ↗</a>.</p>
       </section>
     </div>
-  </main>
-  <footer><div class="page-width"><span>WorldRoPE · Mijeong Kim, Kyujin Lim, Bohyung Han · Seoul National University</span></div></footer>
-</body>
-</html>
+    </div>
+</main>
+<footer class="project-footer">WorldRoPE · Mijeong Kim, Kyujin Lim, Bohyung Han · Seoul National University</footer>
+<dialog id="help-dialog"><div class="dialog-heading"><h2>Explore Gaussian supports</h2><button data-close-dialog aria-label="Close help">✕</button></div><div class="help-content"><p>Select a RE10K scene, then compare its predicted supports across six Transformer layers.</p><dl><dt>Query / Key View</dt><dd>Align to the captured camera. The rectangular outline marks the original image bounds.</dd><dt>Drag</dt><dd>Orbit the scene. Moving the camera hides the image outline.</dd><dt>Shift + drag</dt><dd>Pan the camera.</dd><dt>Scroll</dt><dd>Zoom in or out.</dd><dt>Arrow keys / + / −</dt><dd>Orbit or zoom with the keyboard.</dd><dt>Export PLY</dt><dd>Download the selected scene and layer.</dd></dl></div></dialog>
+<noscript><p class="noscript">Enable JavaScript to explore Gaussian supports, or continue below to read the method and results.</p></noscript>
+</body></html>
