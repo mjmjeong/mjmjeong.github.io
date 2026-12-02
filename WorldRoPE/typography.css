@@ -52,3 +52,6 @@ thead tr+tr th:first-child{text-align:center}
 @media(max-width:900px){.abstract{display:block}}
 .explorer-caption{font-size:15px;line-height:1.7;color:#73737c;margin:16px 0 0}
 @media(max-width:600px){.explorer-caption{font-size:14px}}
+
+.identity-links a{gap:10px}
+.identity-links .resource-icon{display:block;width:21px;height:21px;flex-shrink:0}
