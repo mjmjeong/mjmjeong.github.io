@@ -8,9 +8,8 @@
   <title>WorldRoPE: Probabilistic World-Centric Rotary Embedding for Multi-View Attention</title>
   <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="styles-commercial.css?v=5">
+  <link rel="stylesheet" href="styles-commercial.css?v=6">
   <script src="script.js" defer></script>
-  <script src="worldrope-gaussians.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,19 +31,13 @@
           <a href="supple/" aria-label="Explore the WorldRoPE interactive supplementary material">Supplementary</a>
         </div>
       </div>
-      <div class="commercial-hero page-width">
-        <div class="hero-copy">
-          <h2>Multi-view attention,<br><em>grounded in 3D.</em></h2>
-          <p class="hero-lead">WorldRoPE models uncertain patch positions in a shared 3D world. Its expected rotary embedding guides cross-view attention in multi-view Transformers, layer by layer.</p>
-          <div class="hero-actions">
-            <a class="secondary-action" href="#attention-demo">Explore the projected distribution ↓</a>
-          </div>
+      <section class="featured-explorer" id="attention-demo" aria-labelledby="explorer-title">
+        <div class="explorer-intro page-width">
+          <div><p class="explorer-kicker">INTERACTIVE EXPLORER</p><h2 id="explorer-title">See token geometry come to life.</h2><p>Explore predicted 3D Gaussian supports across views and Transformer layers.</p></div>
+          <a href="supple/">Open full screen ↗</a>
         </div>
-        <figure class="commercial-media">
-          <video autoplay muted loop playsinline controls poster="assets/hero-poster.png" aria-label="WorldRoPE animation showing key-view token support projected into query-view attention"><source src="assets/hero.mp4" type="video/mp4">Your browser does not support embedded video.</video>
-          <figcaption>Patch support is projected across views to guide attention.</figcaption>
-        </figure>
-      </div>
+        <iframe src="supple/" title="Interactive WorldRoPE Gaussian support explorer" allow="fullscreen"></iframe>
+      </section>
     </header>
     <div class="page-width">
       <section class="abstract" id="abstract" aria-labelledby="abstract-title">
@@ -54,45 +47,6 @@
             <p>Rotary Positional Embedding (RoPE) is widely used to encode relative positions in Transformers. In multi-view settings, however, patch coordinates are defined independently in each image: the same 3D point can therefore have different coordinates across views, making them insufficient for establishing cross-view correspondences. We introduce WorldRoPE, a probabilistic world-centric RoPE for multi-view attention. At each layer, WorldRoPE back-projects each patch token into a set of volumetric Gaussian primitives in a shared world frame. These primitives represent multiple plausible 3D supports for a token, jointly capturing alternative depth hypotheses, depth uncertainty, and the finite spatial extent of its patch frustum. When a key token’s support is projected into a query view, it induces a distribution over where that key may appear in the query image. WorldRoPE integrates the rotary operator over this distribution in closed form, combining rotations at the projected primitive centers according to their mixture weights with covariance-dependent attenuation. This makes attention less sensitive to uncertain key locations in the query view, without rasterizing or warping token features. The formulation reduces to deterministic RoPE when the support collapses to a point. Across layers, the predicted geometry guides cross-view attention, while the updated features refine the geometry used at the next layer. Experiments on novel view synthesis, depth estimation, and 3D geometry reconstruction demonstrate the effectiveness of WorldRoPE for multi-view Transformers.</p>
           </div>
         </details>
-      </section>
-
-      <section class="paper-section demo-section gaussian-section" id="attention-demo">
-        <h2>Explore World-Space Gaussian Supports</h2>
-        <p>Choose a scene and follow its Gaussian supports through the Transformer layers. Drag the 3D view to explore, or look through the key and query cameras.</p>
-        <div class="gaussian-explorer" id="gaussian-explorer" data-loading="true">
-          <div class="gaussian-workspace">
-            <div class="gaussian-main">
-              <div class="gaussian-tabs" role="group" aria-label="Camera and Transformer layer">
-                <div class="gaussian-camera-tabs" aria-label="Camera position">
-                  <button type="button" aria-pressed="true" data-gaussian-camera="query">Query View</button>
-                  <button type="button" aria-pressed="false" data-gaussian-camera="key">Key View</button>
-                </div>
-                <div class="gaussian-layer-tabs" role="tablist" aria-label="Transformer layer">
-                  <button type="button" role="tab" aria-selected="false" data-gaussian-layer="0">Layer 1</button>
-                  <button type="button" role="tab" aria-selected="false" data-gaussian-layer="1">Layer 2</button>
-                  <button type="button" role="tab" aria-selected="false" data-gaussian-layer="2">Layer 3</button>
-                  <button type="button" role="tab" aria-selected="true" data-gaussian-layer="3">Layer 4</button>
-                  <button type="button" role="tab" aria-selected="false" data-gaussian-layer="4">Layer 5</button>
-                  <button type="button" role="tab" aria-selected="false" data-gaussian-layer="5">Layer 6</button>
-                </div>
-              </div>
-              <div class="gaussian-stage" id="gaussian-viewer">
-                <canvas id="gaussian-canvas" tabindex="0" aria-label="Interactive 3D Gaussian splatting. Drag or use arrow keys to orbit, scroll to zoom."></canvas>
-                <div class="gaussian-viewer-top"><span id="gaussian-count">World-space Gaussians</span><button type="button" id="gaussian-reset">Reset view ↺</button></div>
-                <div class="gaussian-placeholder"><span id="gaussian-viewer-status" role="status">Loading Gaussian supports…</span></div>
-                <span class="gaussian-orbit-hint">Drag to orbit · Scroll to zoom</span>
-              </div>
-            </div>
-            <aside class="gaussian-scenes" aria-label="Choose a scene">
-              <div class="gaussian-scenes-heading"><span>Scenes</span><div><button type="button" id="gaussian-scene-prev" aria-label="Previous scene">↑</button><button type="button" id="gaussian-scene-next" aria-label="Next scene">↓</button></div></div>
-              <div class="gaussian-scene-columns" aria-hidden="true"><span>Key View</span><span>Query View</span></div>
-              <div class="gaussian-scene-strip" id="gaussian-scene-strip"></div>
-              <p id="gaussian-scene-label">Select a scene</p>
-            </aside>
-          </div>
-          <div class="gaussian-caption"><div><h3 id="gaussian-title">World-space Gaussian supports</h3><p id="gaussian-description" aria-live="polite">Loading captured model predictions…</p></div><a id="gaussian-download" download>Download PLY ↗</a></div>
-          <p class="gaussian-data-note">Six actual Transformer layers · 4 Gaussian components per key patch · RGB used for visualization</p>
-        </div>
       </section>
 
       <section class="paper-section" id="overview">

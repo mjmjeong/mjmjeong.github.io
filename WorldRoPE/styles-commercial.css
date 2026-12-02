@@ -149,3 +149,15 @@ tbody .ours th,tbody .ours td{background:#f2eff6;color:#4d4068}
  .demo-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}
  .demo-views{grid-template-columns:1fr;gap:28px}
 }
+
+/* Put the published interactive supplement at the center of the project page. */
+.paper-identity{padding-bottom:38px}
+.featured-explorer{background:#101215;color:#e5e9ee;padding:28px max(20px, calc((100vw - 1500px)/2)) 30px}
+.explorer-intro{max-width:none;display:flex;align-items:end;justify-content:space-between;gap:20px;padding:0 4px 20px}
+.explorer-kicker{margin:0 0 7px;color:#a9c994;font-size:11px;font-weight:700;letter-spacing:.14em}
+.explorer-intro h2{margin:0;font-size:clamp(23px,2.4vw,32px);line-height:1.15;letter-spacing:-.025em}
+.explorer-intro p:not(.explorer-kicker){margin:8px 0 0;color:#aeb7c2;font-size:14px}
+.explorer-intro a{color:#d9ead0;font-size:13px;white-space:nowrap;text-decoration:none;border:1px solid #4c5d48;border-radius:5px;padding:9px 12px}
+.explorer-intro a:hover{background:#303d30}
+.featured-explorer iframe{display:block;width:100%;height: min(850px, 90vh);min-height:650px;border:1px solid #30363e;border-radius:8px;background:#101215}
+@media(max-width:700px){.paper-identity{padding-bottom:26px}.featured-explorer{padding:24px 12px}.explorer-intro{align-items:flex-start;flex-direction:column;gap:12px}.featured-explorer iframe{height:900px;min-height:0}}
