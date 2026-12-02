@@ -3,7 +3,6 @@
   const root = document.getElementById('gaussian-explorer');
   if (!root) return;
   const $ = id => document.getElementById(id);
-  const assetURL = path => new URL((root.dataset.assetBase || '') + path, document.baseURI).href;
   const canvas = $('gaussian-canvas');
   const status = $('gaussian-viewer-status');
   const cache = new Map();
@@ -13,7 +12,7 @@
     if (!payloadLoads.has(selected.payload)) {
       const pending = new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = assetURL(selected.payload);
+        script.src = selected.payload;
         script.onload = () => { script.remove(); resolve(); };
         script.onerror = () => { script.remove(); payloadLoads.delete(selected.payload); reject(new Error('Scene data could not load. Extract the complete archive and try again.')); };
         document.head.append(script);
@@ -190,7 +189,7 @@
       records=data; status.hidden=true; root.dataset.loading='false';
       $('gaussian-title').textContent = `${selected.name} · Layer ${selectedLayer+1}`;
       $('gaussian-description').textContent = 'Drag to orbit · Scroll to zoom · Shift + drag to pan';
-      $('gaussian-download').href = assetURL(`assets/gaussians/${selected.id}/layer-${selectedLayer+1}.ply`);
+      $('gaussian-download').href = `assets/gaussians/${selected.id}/layer-${selectedLayer+1}.ply`;
       root.querySelectorAll('[data-gaussian-layer]').forEach(button=>button.setAttribute('aria-selected',String(Number(button.dataset.gaussianLayer)===layer)));
       schedule();
     } catch(error) {
@@ -230,8 +229,8 @@
         const button=document.createElement('button'); button.type='button'; button.dataset.sceneIndex=index;
         button.dataset.datasetName=item.dataset;
         button.className='gaussian-scene-card'; button.setAttribute('aria-label',`Select ${item.name}`);
-        const keyImage=document.createElement('img'); keyImage.loading='lazy'; keyImage.src=assetURL(`assets/gaussians/${item.key}`); keyImage.alt=`${item.name} key view`;
-        const queryImage=document.createElement('img'); queryImage.loading='lazy'; queryImage.src=assetURL(`assets/gaussians/${item.query}`); queryImage.alt=`${item.name} query view`;
+        const keyImage=document.createElement('img'); keyImage.loading='lazy'; keyImage.src=`assets/gaussians/${item.key}`; keyImage.alt=`${item.name} key view`;
+        const queryImage=document.createElement('img'); queryImage.loading='lazy'; queryImage.src=`assets/gaussians/${item.query}`; queryImage.alt=`${item.name} query view`;
         const label=document.createElement('span');label.textContent=item.name;
         button.append(keyImage,queryImage,label);button.addEventListener('click',()=>selectScene(index));strip.append(button);
       });
