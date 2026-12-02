@@ -168,3 +168,7 @@ tbody .ours th,tbody .ours td{background:#f2eff6;color:#4d4068}
 .abstract-toggle .abstract-text{max-width:none}
 .identity-authors a{color:inherit}
 @media(max-width:700px){.page-width,.commercial-header .page-width,.featured-explorer{width:calc(100% - 24px)}.commercial-header .explorer-intro{width:100%}}
+
+/* The viewer carries its own introduction. Keep only its standalone link. */
+.explorer-intro{justify-content:flex-end;padding-bottom:12px}
+@media(max-width:700px){.explorer-intro{align-items:flex-end}}
