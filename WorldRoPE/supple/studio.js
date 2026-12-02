@@ -20,3 +20,13 @@ if (document.documentElement.classList.contains('embedded')) {
   document.getElementById('gaussian-reset').textContent = 'Reset';
   document.querySelector('.stage-top').append(helpButton);
 }
+
+// Choose a camera and attention layer before interacting with the 3D canvas.
+const viewportPanel = document.querySelector('.viewport-panel');
+const viewerControls = document.querySelector('.viewer-controls');
+const gaussianStage = document.getElementById('gaussian-viewer');
+if (viewportPanel && viewerControls && gaussianStage) {
+  viewportPanel.insertBefore(viewerControls, gaussianStage);
+  const layerExplanation = viewerControls.querySelector('.layer-explanation');
+  if (layerExplanation) gaussianStage.insertAdjacentElement('afterend', layerExplanation);
+}

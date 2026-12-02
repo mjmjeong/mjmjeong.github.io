@@ -131,3 +131,33 @@ dialog[open]{display:flex;flex-direction:column}
 @media(max-width:1100px){.layer-label,.embedded .layer-label{display:none}.timeline{display:flex;justify-content:center}.layer-tabs{width:100%;gap:6px}.layer-tabs button,.embedded .layer-tabs button{flex:1;min-width:0;padding:10px 6px;font-size:15px}}
 @media(max-width:700px){.viewer-controls,.embedded .viewer-controls{gap:12px;padding:14px 0}.camera-row button,.embedded .camera-row button{font-size:16px;min-height:48px;padding:10px 26px}.layer-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}.layer-tabs button,.embedded .layer-tabs button{width:100%;height:44px;min-height:44px;font-size:15px;padding:9px 6px}.stage-top{gap:6px}.stage-top .button,.stage-top button,.embedded .stage-top .button,.embedded .stage-top button,.embedded .stage-top #open-help{min-height:42px;font-size:14px;padding:8px 10px}.layer-note{display:none}}
 @media(max-width:360px){.camera-row button,.embedded .camera-row button{padding:10px 18px}.stage-top .button,.stage-top button,.embedded .stage-top .button,.embedded .stage-top button,.embedded .stage-top #open-help{font-size:13px;padding:8px}}
+.viewer-controls,.embedded .viewer-controls{padding:0 0 16px}
+.viewer-footer{padding-top:10px}
+@media(max-width:700px){.viewer-controls,.embedded .viewer-controls{padding:0 0 14px}}
+/* Light framing for the project page; keep the Gaussian canvas dark. */
+.embedded body,.embedded .studio,.embedded .viewport-panel{background:#fff}
+.embedded .sidebar{background:#fff;border-color:#dfe6d8}
+.embedded .sidebar-heading h2{color:#30372b}
+.embedded .scene-columns{color:#5c6c50}
+.embedded .gaussian-scene-card{background:#fff;border-color:#dbe3d3;color:#424c38}
+.embedded .gaussian-scene-card:hover{background:#f5f8f1;border-color:#a8bc94}
+.embedded .gaussian-scene-card[aria-pressed=true]{background:#edf4e5;border-color:#7fa35f;box-shadow:0 0 0 1px #7fa35f;color:#344a24}
+.embedded .viewer-controls{background:#fff}
+.embedded .camera-row button,.embedded .layer-tabs button{background:#fff;border-color:#a8b99a;color:#37452d}
+.embedded .camera-row button:hover,.embedded .layer-tabs button:hover{background:#eef5e6}
+.embedded .camera-tabs button[aria-pressed=true],.embedded .layer-tabs button[aria-selected=true]{background:#b8d8a2;border-color:#8fb971;color:#24351b;box-shadow:none}
+.embedded .layer-label strong{color:#46513d}
+.embedded .layer-label .eyebrow{color:#727c69}
+.embedded .viewer-footer{color:#65705d}
+.embedded .stage-top .button,.embedded .stage-top button,.embedded .stage-top #open-help{background:#fffffff2;color:#34472a;border-color:#b6c7a8}
+.embedded .stage-top .button:hover,.embedded .stage-top button:hover{background:#eaf3e0}
+/* Shared spacing and states for the light viewer controls. */
+.embedded .camera-row .camera-tabs{gap:4px;padding:4px;border:1px solid #dfe6d9;border-radius:10px;background:#f3f6f0}
+.embedded .camera-row button{border-color:transparent;border-radius:7px;background:transparent;color:#30382b}
+.embedded .camera-row button[aria-pressed=true]{background:#b8d8a2;border-color:transparent;color:#24351b}
+.embedded .layer-tabs button{border-color:#cbd6c2;color:#30382b;border-radius:7px}
+.embedded .layer-tabs button[aria-selected=true]{border-color:#8fb971}
+.embedded .stage-top .button,.embedded .stage-top button,.embedded .stage-top #open-help{border-radius:7px;color:#303b28}
+.embedded .scene-strip{scrollbar-color:#b9c7ae transparent}
+.embedded button:focus-visible,.embedded a:focus-visible{outline:2px solid #4f752e;outline-offset:3px}
+.embedded .noscript{color:#39452f}
