@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=5">
   <link rel="stylesheet" href="styles-commercial.css?v=9">
+  <link rel="stylesheet" href="typography.css?v=1">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -16,36 +17,37 @@
   <main id="main">
     <header class="commercial-header">
       <div class="paper-identity page-width">
-        <h1>🌍 <span>World</span><em>RoPE</em></h1>
-        <p class="identity-title">Probabilistic World-Centric Rotary Embedding for Multi-View Attention</p>
+        <h1><span class="identity-globe" aria-hidden="true">🌍</span><span class="identity-wordmark"><span>World</span><em>RoPE</em></span></h1>
+        <p class="identity-title">Probabilistic World-Centric Rotary Embedding<br class="identity-title-break"> for Multi-View Attention</p>
         <p class="identity-authors">
-          <span><a href="https://mjmjeong.github.io/" target="_blank" rel="noopener">Mijeong Kim</a><sup>1</sup>,</span>
-          <span>Kyujin Lim<sup>2</sup>,</span>
+          <span><a href="https://mjmjeong.github.io/" target="_blank" rel="noopener">Mijeong Kim</a><sup>1</sup></span>
+          <span>Kyujin Lim<sup>2</sup></span>
           <span><a href="https://cv.snu.ac.kr/index.php/~bhhan/" target="_blank" rel="noopener">Bohyung Han</a><sup>1,2</sup></span>
         </p>
         <p class="identity-affiliation"><sup>1</sup>ECE &nbsp;·&nbsp; <sup>2</sup>IPAI, Seoul National University</p>
         <p class="identity-status">Under Review</p>
         <div class="identity-links">
-          <a href="https://arxiv.org/abs/2610.16337" target="_blank" rel="noopener">Read on arXiv ↗</a>
-          <a href="https://github.com/mjmjeong/WorldRoPE/tree/main" target="_blank" rel="noopener" aria-label="Open the released WorldRoPE code on GitHub">Code ↗</a>
-          <a href="supple/" aria-label="Explore the WorldRoPE interactive supplementary material">Supplementary</a>
+          <a href="https://arxiv.org/abs/2610.16337" target="_blank" rel="noopener">Read the paper</a>
+          <a href="https://github.com/mjmjeong/WorldRoPE/tree/main" target="_blank" rel="noopener" aria-label="Open the released WorldRoPE code on GitHub">Code</a>
         </div>
       </div>
       <section class="featured-explorer" id="attention-demo" aria-label="Interactive Gaussian support explorer">
         <div class="explorer-intro page-width">
-          <a href="supple/">Open full screen ↗</a>
+          <div class="explorer-concept"><h2>Interpret <span>2D image tokens</span> in <em>3D world space.</em></h2><p>Without changing the <strong>Transformer architecture.</strong></p></div>
+          <a href="supple/">Open full screen</a>
         </div>
-        <iframe src="supple/" title="Interactive WorldRoPE Gaussian support explorer" allow="fullscreen"></iframe>
+        <iframe src="supple/?embedded=1" title="Interactive WorldRoPE Gaussian support explorer" allow="fullscreen"></iframe>
+        <p class="explorer-caption">Colors are taken from the corresponding key-image patches to visualize predicted Gaussian supports; they are not synthesized target images. Depth estimates tend to refine and uncertainty generally decreases across layers. Layer 6 is an exception, which may reflect its direct connection to the output head.</p>
       </section>
     </header>
     <div class="page-width">
       <section class="abstract" id="abstract" aria-labelledby="abstract-title">
-        <details class="abstract-toggle">
-          <summary id="abstract-title">Abstract</summary>
+        <h2 id="abstract-title">Abstract</h2>
           <div class="abstract-text">
-            <p>Rotary Positional Embedding (RoPE) is widely used to encode relative positions in Transformers. In multi-view settings, however, patch coordinates are defined independently in each image: the same 3D point can therefore have different coordinates across views, making them insufficient for establishing cross-view correspondences. We introduce WorldRoPE, a probabilistic world-centric RoPE for multi-view attention. At each layer, WorldRoPE back-projects each patch token into a set of volumetric Gaussian primitives in a shared world frame. These primitives represent multiple plausible 3D supports for a token, jointly capturing alternative depth hypotheses, depth uncertainty, and the finite spatial extent of its patch frustum. When a key token’s support is projected into a query view, it induces a distribution over where that key may appear in the query image. WorldRoPE integrates the rotary operator over this distribution in closed form, combining rotations at the projected primitive centers according to their mixture weights with covariance-dependent attenuation. This makes attention less sensitive to uncertain key locations in the query view, without rasterizing or warping token features. The formulation reduces to deterministic RoPE when the support collapses to a point. Across layers, the predicted geometry guides cross-view attention, while the updated features refine the geometry used at the next layer. Experiments on novel view synthesis, depth estimation, and 3D geometry reconstruction demonstrate the effectiveness of WorldRoPE for multi-view Transformers.</p>
+            <p>Rotary Positional Embedding (RoPE) is widely used to encode relative positions in Transformers. In multi-view settings, however, patch coordinates are defined independently in each image: the same 3D point can therefore have different coordinates across views, making them insufficient for establishing cross-view correspondences. We introduce WorldRoPE, a probabilistic world-centric RoPE for multi-view attention.</p>
+            <p>At each layer, WorldRoPE back-projects each patch token into a set of volumetric Gaussian primitives in a shared world frame. These primitives represent multiple plausible 3D supports for a token, jointly capturing alternative depth hypotheses, depth uncertainty, and the finite spatial extent of its patch frustum. When a key token’s support is projected into a query view, it induces a distribution over where that key may appear in the query image. WorldRoPE integrates the rotary operator over this distribution in closed form, combining rotations at the projected primitive centers according to their mixture weights with covariance-dependent attenuation. This makes attention less sensitive to uncertain key locations in the query view, without rasterizing or warping token features. The formulation reduces to deterministic RoPE when the support collapses to a point.</p>
+            <p>Across layers, the predicted geometry guides cross-view attention, while the updated features refine the geometry used at the next layer. Experiments on novel view synthesis, depth estimation, and 3D geometry reconstruction demonstrate the effectiveness of WorldRoPE for multi-view Transformers.</p>
           </div>
-        </details>
       </section>
 
       <section class="paper-section" id="overview">
@@ -74,7 +76,7 @@
           <div class="image-scroll"><img src="assets/paper-figure-3.png" alt="Figure 3 from the paper: reference views, ground truth, six positional encoding baselines, and WorldRoPE on RE10K and Objaverse" loading="lazy"></div>
           <figcaption><b>Figure 3.</b> Qualitative comparisons, including stair railings and bicycle wheels.</figcaption>
         </figure>
-        <div class="table-scroll"><table>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Novel view synthesis results"><table>
           <caption>Novel view synthesis with LVSM. Higher PSNR and SSIM, lower LPIPS.</caption>
           <thead><tr><th rowspan="2">Method</th><th colspan="3">RE10K</th><th colspan="3">Objaverse</th></tr><tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
           <tbody>
@@ -94,13 +96,13 @@
         <h2>Beyond novel view synthesis</h2>
         <p>We also evaluate WorldRoPE with UniMatch for stereo depth and VGGT for feed-forward 3D reconstruction.</p>
         <h3>Stereo depth estimation</h3>
-        <div class="table-scroll"><table>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Stereo depth estimation results"><table>
           <caption>Stereo depth estimation with UniMatch. Lower is better.</caption>
           <thead><tr><th>Method</th><th>Scenes11<br>RMSE ↓</th><th>SUN3D<br>RMSE ↓</th><th>RGBD<br>RMSE ↓</th><th>ScanNet++<br>AbsRel ↓</th><th>ScanNet++<br>RMSE ↓</th></tr></thead>
           <tbody><tr><th>RayRoPE</th><td>0.743</td><td>0.370</td><td>0.677</td><td>0.257</td><td>0.426</td></tr><tr><th>URoPE</th><td>0.686</td><td>0.374</td><td>0.637</td><td>0.234</td><td>0.398</td></tr><tr class="ours"><th>WorldRoPE</th><td>0.661</td><td>0.356</td><td>0.630</td><td>0.224</td><td>0.386</td></tr></tbody>
         </table></div>
         <h3>Feed-forward 3D reconstruction</h3>
-        <div class="table-scroll"><table>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="3D reconstruction results"><table>
           <caption>Feed-forward 3D reconstruction with VGGT on ScanNet++. Lower is better.</caption>
           <thead><tr><th>Method</th><th>Depth<br>AbsRel ↓</th><th>Norm.<br>RMSE ↓</th><th>Camera points<br>AbsRel ↓</th><th>Rotation<br>error ↓</th></tr></thead>
           <tbody><tr><th>RayRoPE</th><td>0.0579</td><td>0.0624</td><td>0.0575</td><td>1.04</td></tr><tr><th>URoPE</th><td>0.0581</td><td>0.0626</td><td>0.0576</td><td>1.02</td></tr><tr class="ours"><th>WorldRoPE</th><td>0.0567</td><td>0.0619</td><td>0.0565</td><td>0.98</td></tr></tbody>

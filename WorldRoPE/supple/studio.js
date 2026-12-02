@@ -3,3 +3,10 @@ for (const [button, dialog] of [['open-reference','reference-dialog'],['open-hel
 }
 document.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click', () => { const dialog = button.closest('dialog'); dialog.querySelectorAll('video').forEach(video => video.pause()); dialog.close(); }));
 document.getElementById('reference-dialog').addEventListener('close', event => event.target.querySelectorAll('video').forEach(video => video.pause()));
+
+// In the project page, use its introduction and paper sections instead of repeating them.
+if (document.documentElement.classList.contains('embedded')) {
+  const helpButton = document.getElementById('open-help');
+  helpButton.textContent = 'Controls';
+  document.querySelector('.stage-top').append(helpButton);
+}
