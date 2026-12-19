@@ -163,7 +163,10 @@ tbody .ours th,tbody .ours td{background:#f2eff6;color:#4d4068}
 @media(max-width:700px){.paper-identity{padding-bottom:26px}.featured-explorer{padding:24px 0}.explorer-intro{align-items:flex-start;flex-direction:column;gap:12px}.featured-explorer iframe{height:900px;min-height:0}}
 
 /* Shared edges for the paper header, explorer, figures, tables, and footer. */
-.page-width,.commercial-header .page-width,.featured-explorer{width:min(1500px,calc(100% - 40px));margin-left:auto;margin-right:auto}
+.page-width,.commercial-header .page-width,.featured-explorer{width:calc(100% - 40px);margin-left:auto;margin-right:auto}
+@media(min-width:1024px){
+  .page-width,.commercial-header .page-width,.featured-explorer{width:min(1120px,84%)}
+}
 .commercial-header .explorer-intro{width:100%}
 .abstract-toggle .abstract-text{max-width:none}
 .identity-authors a{color:inherit}
